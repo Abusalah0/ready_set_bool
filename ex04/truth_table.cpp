@@ -6,11 +6,12 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 03:12:53 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/17 01:00:09 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/17 01:34:19 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "truth_table.h"
+#include <array>
 
 using std::string;
 
@@ -41,24 +42,6 @@ static void generate_truth_table(vector<vector<int>>& truth_table, int var_count
             truth_table[i][j] = (i >> (var_count - j - 1)) & 1; 
 }
 
-static string replace_with_value(const string& formula, const string& chars, vector<int>& row_values)
-{
-    string replaced;
-    replaced.reserve(formula.size());
-    
-    for (char c : formula)
-    {
-        if (c >= 'A' && c <= 'Z')
-        {
-            size_t pos = chars.find(c);
-            replaced += char (row_values[pos] + '0');
-        }
-        else
-            replaced += c;
-    }
-         
-    return replaced;
-}
 
 static void print_table(const vector<vector<int>>& truth_table, const string& chars)
 {
@@ -85,21 +68,24 @@ static void print_table(const vector<vector<int>>& truth_table, const string& ch
 
 void    print_truth_table(const string& formula)
 {
-    int table_length;     
-    int var_count;
-    string chars;
     
-    chars = get_vars(formula);
-    var_count = chars.size();
-    table_length = 1 << var_count;
+    string  chars = get_vars(formula);
+    int var_count = chars.size();
+    int table_length = 1 << var_count;
         
     vector<vector<int>> truth_table(table_length, vector<int>(var_count + 1, 0));
     
     generate_truth_table(truth_table, var_count);
 
+    unique_ptr<Node> tree = parse_formula(formula);
+    std::array<bool, 26> values;
+    
     for (int i = 0; i < table_length; i++)
     {
-        truth_table[i][var_count] = eval_formula(replace_with_value(formula, chars, truth_table[i]));
+        for (int j = 0; j < var_count; j++)
+            values[chars[j] - 'A'] = truth_table[i][j];
+
+        truth_table[i][var_count] = evaluate(*tree, values);
     }
     
     print_table(truth_table, chars);

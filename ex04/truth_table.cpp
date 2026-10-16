@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 03:12:53 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/17 00:55:55 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/17 01:00:09 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static string get_vars(const string& formula)
     return string(vars.begin(), vars.end());
 }
 
-void generate_truth_table(vector<vector<int>>& truth_table, int var_count)
+static void generate_truth_table(vector<vector<int>>& truth_table, int var_count)
 {
     int size = truth_table.size();
     
@@ -41,7 +41,7 @@ void generate_truth_table(vector<vector<int>>& truth_table, int var_count)
             truth_table[i][j] = (i >> (var_count - j - 1)) & 1; 
 }
 
-string replace_with_value(const string& formula, const string& chars, vector<int>& row_values)
+static string replace_with_value(const string& formula, const string& chars, vector<int>& row_values)
 {
     string replaced;
     replaced.reserve(formula.size());
@@ -58,6 +58,29 @@ string replace_with_value(const string& formula, const string& chars, vector<int
     }
          
     return replaced;
+}
+
+static void print_table(const vector<vector<int>>& truth_table, const string& chars)
+{
+    int var_count = chars.size();
+    int table_length = truth_table.size();
+    
+    cout << "|";
+    for (char c : chars)
+        cout << " " << c << " |";
+    cout << " = |\n";
+
+    for (int i = 0; i < var_count + 1; i++)
+        cout << "|---";
+    cout << "|\n";
+
+    for (int i = 0; i < table_length; i++)
+    {
+        cout << "|";
+        for (int j = 0; j < var_count + 1; j++)
+            cout << " " << truth_table[i][j] << " |";
+        cout << '\n';
+    }
 }
 
 void    print_truth_table(const string& formula)
@@ -79,23 +102,7 @@ void    print_truth_table(const string& formula)
         truth_table[i][var_count] = eval_formula(replace_with_value(formula, chars, truth_table[i]));
     }
     
-    // printing here
-    cout << "|";
-    for (char c : chars)
-        cout << " " << c << " |";
-    cout << " = |\n";
-
-    for (int i = 0; i < var_count + 1; i++)
-        cout << "|---";
-    cout << "|\n";
-
-    for (int i = 0; i < table_length; i++)
-    {
-        cout << "|";
-        for (int j = 0; j < var_count + 1; j++)
-            cout << " " << truth_table[i][j] << " |";
-        cout << '\n';
-    }
+    print_table(truth_table, chars);
 } 
 
 int main(int argc, char const *argv[])

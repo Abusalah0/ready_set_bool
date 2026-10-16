@@ -6,19 +6,22 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 01:34:36 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/16 22:14:16 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/17 01:31:34 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "truth_table.h"
+#include <array>
 
-static unique_ptr<Node> parse_formula(const string& rpn)
+unique_ptr<Node> parse_formula(const string& rpn)
 {
     vector<unique_ptr<Node>> stack;
     
     for (char c: rpn)
     {
-        if (c == '1' || c == '0')
+        if (c == '1' ||
+            c == '0' ||
+            (c >= 'A' && c <= 'Z'))
             stack.push_back(std::make_unique<Node>(c));
         else if (c == '&' 
             || c == '|' 
@@ -60,8 +63,11 @@ static unique_ptr<Node> parse_formula(const string& rpn)
     return move(stack.back());
 }
 
-static bool evaluate(const Node& node)
+bool evaluate(const Node& node, const std::array<bool, 26>& vars)
 {
+     if (node.symbol >= 'A' && node.symbol <= 'Z')
+        return vars[node.symbol - 'A'];
+
     switch (node.symbol)
     {
         case '1':
@@ -69,27 +75,19 @@ static bool evaluate(const Node& node)
         case '0':
             return false;
         case '&':
-            return evaluate(*node.left) && evaluate(*node.right);
+            return evaluate(*node.left, vars) && evaluate(*node.right, vars);
         case '|':
-            return evaluate(*node.left) || evaluate(*node.right);
+            return evaluate(*node.left, vars) || evaluate(*node.right, vars);
         case '!':
-            return !evaluate(*node.left);
+            return !evaluate(*node.left, vars);
         case '>':
-            return !evaluate(*node.left) || evaluate(*node.right);
+            return !evaluate(*node.left, vars) || evaluate(*node.right, vars);
         case '=':
-            return evaluate(*node.left) == evaluate(*node.right);
+            return evaluate(*node.left, vars) == evaluate(*node.right, vars);
         case '^':
-            return evaluate(*node.left) != evaluate(*node.right);
+            return evaluate(*node.left, vars) != evaluate(*node.right, vars);
 
         default:
             throw std::runtime_error("Invalid AST node");
     }
-}
-
-bool eval_formula(const string& formula)
-{
-    unique_ptr<Node> tree;
-    
-    tree = parse_formula(formula);
-    return evaluate(*tree);
 }

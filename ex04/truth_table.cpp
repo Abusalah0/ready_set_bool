@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 03:12:53 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/16 22:45:24 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/17 00:55:55 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,50 +14,47 @@
 
 using std::string;
 
-static int count_var(const string& formula, bool vars[])
+static string get_vars(const string& formula)
 {
-    for (size_t i = 0; i < formula.size(); i++)
-        if (formula[i] >= 'A' && formula[i] <= 'Z')
-            vars[formula[i] - 'A'] = true;
+    std::set<char> vars;
     
-    int count = 0;
-    for (size_t i = 0; i < 26; i++)
-        if (vars[i])
-            count++;
+    for (char c : formula)
+    {
+        if (c >= 'A' && c <= 'Z')
+            vars.insert(c);
+    }
     
-    if (count == 0)
+    if (vars.empty())
+    {
         throw std::runtime_error("no variables in formula");
-    return count;
+    }
+
+    return string(vars.begin(), vars.end());
 }
 
-void generate_truth_table(vector<vector<int>>& truth_table, int table_len, int var_count)
+void generate_truth_table(vector<vector<int>>& truth_table, int var_count)
 {
-    for (int i = 0; i < table_len; i++)
+    int size = truth_table.size();
+    
+    for (int i = 0; i < size; i++)
         for (int j = 0; j < var_count; j++)
             truth_table[i][j] = (i >> (var_count - j - 1)) & 1; 
 }
 
-string replace_with_value(const string& formula, const string& chars, vector<int>& truth_table)
+string replace_with_value(const string& formula, const string& chars, vector<int>& row_values)
 {
     string replaced;
+    replaced.reserve(formula.size());
     
-    for (size_t i = 0; i < formula.size(); i++)
+    for (char c : formula)
     {
-        if (formula[i] >= 'A' && formula[i] <= 'Z')
+        if (c >= 'A' && c <= 'Z')
         {
-            int pos = -1;
-            for (size_t j = 0; j < chars.size(); j++)
-            {
-                if (chars[j] == formula[i])
-                {
-                    pos = j;
-                    break;
-                }
-            }
-            replaced += char (truth_table[pos] + 48);
+            size_t pos = chars.find(c);
+            replaced += char (row_values[pos] + '0');
         }
         else
-            replaced += formula[i];
+            replaced += c;
     }
          
     return replaced;
@@ -67,22 +64,16 @@ void    print_truth_table(const string& formula)
 {
     int table_length;     
     int var_count;
-    bool vars[26] = {};
+    string chars;
     
-    var_count = count_var(formula, vars);
-    
-    table_length = 1;
-    for (int i = 0; i < var_count; i++)
-        table_length *= 2;
+    chars = get_vars(formula);
+    var_count = chars.size();
+    table_length = 1 << var_count;
         
     vector<vector<int>> truth_table(table_length, vector<int>(var_count + 1, 0));
-    generate_truth_table(truth_table, table_length, var_count);
-
-    string chars;
-    for (int i = 0; i < 26; i++)
-        if(vars[i])
-            chars += 'A' + i;
     
+    generate_truth_table(truth_table, var_count);
+
     for (int i = 0; i < table_length; i++)
     {
         truth_table[i][var_count] = eval_formula(replace_with_value(formula, chars, truth_table[i]));

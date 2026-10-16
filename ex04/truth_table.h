@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 14:29:23 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/16 22:13:26 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/17 00:39:48 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 #include <vector>
 #include <memory>
 #include <utility>
+#include <set>
 
 struct Node {
     char symbol;

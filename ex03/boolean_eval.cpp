@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 01:34:36 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/16 03:08:56 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/16 03:10:04 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ unique_ptr<Node> parse_formula(const string& rpn)
         // unary operator
         else if (c == '!')
         {
-            if (stack.size() < 1)
+            if (stack.empty())
                 throw std::runtime_error("insuffecient number of operands");
 
             auto l = move(stack.back());

@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 03:12:53 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/17 01:34:19 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/17 01:38:09 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ void    print_truth_table(const string& formula)
     generate_truth_table(truth_table, var_count);
 
     unique_ptr<Node> tree = parse_formula(formula);
-    std::array<bool, 26> values;
+    std::array<bool, 26> values{};
     
     for (int i = 0; i < table_length; i++)
     {

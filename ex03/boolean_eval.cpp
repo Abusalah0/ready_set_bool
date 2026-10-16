@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 01:34:36 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/16 03:06:27 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/16 03:08:56 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,6 +137,31 @@ int main(int argc, char const *argv[])
         test("11>", 1);
         test("10=", 0);
         test("1011||=", 1);
+        
+        // NOT
+        test("1!", false);
+        test("0!", true);
+        test("1!!", true);
+
+        // XOR
+        test("10^", true);
+        test("11^", false);
+        test("00^", false);
+
+        // Implication
+        test("10>", false);
+        test("01>", true);
+        test("00>", true);
+
+        // Equivalence
+        test("11=", true);
+        test("00=", true);
+
+        // Nested expressions
+        test("10&!", true);
+        test("10|!", false);
+        test("101|&", true);
+        test("10&1|", true);
 
         if (failures)
             cout << failures << " test(s) failed\n";

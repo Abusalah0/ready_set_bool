@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 14:29:23 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/17 15:24:39 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/22 16:44:37 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,3 +35,4 @@ struct Node {
 using std::string, std::unique_ptr, std::vector, std::move, std::make_unique, std::cout;
 
 unique_ptr<Node> parse_formula(const string& rpn);
+string negation_normal_form(const string& formula);

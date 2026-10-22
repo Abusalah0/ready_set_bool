@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 01:54:18 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/22 16:01:35 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/22 16:44:12 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,16 +45,17 @@ std::unique_ptr<Node> transform_nnf(const Node& node, bool negated)
     {
         return std::make_unique<Node>(
             '|',
-            std::make_unique<Node>(
-                '&',
-                transform_nnf(*node.left, false),
-                transform_nnf(*node.right, !negated)
-            ),
-            std::make_unique<Node>(
-                '&',
-                transform_nnf(*node.left, true),
-                transform_nnf(*node.right, negated)
-            )
+            std::make_unique<Node>('&', transform_nnf(*node.left, false), transform_nnf(*node.right, !negated)),
+            std::make_unique<Node>('&', transform_nnf(*node.left, true), transform_nnf(*node.right, negated))
+        );
+    }
+    
+    if (node.symbol == '=')
+    {
+        return std::make_unique<Node>(
+            '|',
+            std::make_unique<Node>('&', transform_nnf(*node.left, false), transform_nnf(*node.right, negated)),
+            std::make_unique<Node>('&', transform_nnf(*node.left, true), transform_nnf(*node.right, !negated))
         );
     }
 
@@ -80,14 +81,4 @@ string negation_normal_form(const string& formula)
     string result;
     append_rpn(*tree, result);
     return result;
-}
-
-int main(int argc, char const *argv[])
-{
-    if (argc == 2)
-    {
-        cout << negation_normal_form(argv[1]) << '\n';
-        return 0;
-    }
-    return 0;
 }

@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 14:29:23 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/17 01:27:03 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/17 15:24:09 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,5 @@ struct Node {
 
 using std::string, std::unique_ptr, std::vector, std::move, std::make_unique, std::cout;
 
-bool eval_formula(const std::string& formula);
 unique_ptr<Node> parse_formula(const string& rpn);
 bool evaluate(const Node& node, const std::array<bool, 26>& vars);

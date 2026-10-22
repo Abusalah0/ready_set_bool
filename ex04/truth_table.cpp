@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 03:12:53 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/17 01:38:09 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/22 16:35:25 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,10 +93,22 @@ void    print_truth_table(const string& formula)
 
 int main(int argc, char const *argv[])
 {
-    if (argc == 2)
+    try
     {
-        print_truth_table(argv[1]);
-        return 0;
+        if (argc == 2)
+        {
+            print_truth_table(argv[1]);
+        }
+        else
+        {
+           
+        }
+
     }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+    }
+    
     return 0;
 }

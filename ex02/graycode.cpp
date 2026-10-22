@@ -6,20 +6,20 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/26 18:22:26 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/05/26 18:27:48 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/22 16:46:46 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <iostream>
+#include <cstdlib>
+
+using std::cout;
 
 int gray_code(int n)
 {
     return n ^ (n >> 1);
 }
 
-
-#include <iostream>
-#include <cstdlib>
-
-using std::cout;
 int main(int argc, char const *argv[])
 {
     if (argc == 2)// 2 numbers as args

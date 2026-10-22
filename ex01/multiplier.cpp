@@ -6,10 +6,14 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/26 17:46:07 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/05/26 18:21:34 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/22 16:47:17 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <iostream>
+#include <cstdlib>
+
+using std::cout;
 int multiplier(int a, int b)
 {
     int result = 0;
@@ -28,10 +32,6 @@ int multiplier(int a, int b)
     return (result);
 }
 
-#include <iostream>
-#include <cstdlib>
-
-using std::cout;
 int main(int argc, char const *argv[])
 {
     if (argc == 3)// 2 numbers as args

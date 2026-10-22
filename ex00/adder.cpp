@@ -1,14 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ex00_adder.cpp                                     :+:      :+:    :+:   */
+/*   adder.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/26 01:42:38 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/05/26 17:20:04 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/22 16:47:00 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <iostream>
+#include <cstdlib>
 
 int sum(int a, int b)
 {
@@ -22,9 +25,6 @@ int sum(int a, int b)
     }
     return (a);
 }
-
-#include <iostream>
-#include <cstdlib>
 
 using std::cout;
 int main(int argc, char const *argv[])

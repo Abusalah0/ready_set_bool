@@ -6,7 +6,7 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 14:29:23 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/23 20:31:08 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/30 22:38:28 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,3 +36,4 @@ using std::string, std::unique_ptr, std::vector, std::move, std::make_unique, st
 
 unique_ptr<Node> parse_formula(const string& rpn);
 std::unique_ptr<Node> transform_nnf(const Node& node, bool negated);
+string conjunctive_normal_form(const string& formula);

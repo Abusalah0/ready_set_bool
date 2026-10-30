@@ -75,3 +75,5 @@ adder
 multiplier
 graycode
 bool_eval
+sat
+conjunctive_normal_form

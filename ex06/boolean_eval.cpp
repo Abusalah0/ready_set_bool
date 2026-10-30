@@ -6,11 +6,11 @@
 /*   By: abdsalah <abdsalah@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 01:34:36 by abdsalah          #+#    #+#             */
-/*   Updated: 2026/10/18 22:48:31 by abdsalah         ###   ########.fr       */
+/*   Updated: 2026/10/30 22:37:50 by abdsalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "negation_normal_form.h"
+#include "conjunctive_normal_form.h"
 #include <array>
 
 unique_ptr<Node> parse_formula(const string& rpn)

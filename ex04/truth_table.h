@@ -1,3 +1,4 @@
+#pragma once
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
@@ -36,3 +37,6 @@ using std::string, std::unique_ptr, std::vector, std::move, std::make_unique, st
 
 unique_ptr<Node> parse_formula(const string& rpn);
 bool evaluate(const Node& node, const std::array<bool, 26>& vars);
+
+#include <array>
+void print_truth_table(const string& formula);

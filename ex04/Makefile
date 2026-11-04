@@ -1,20 +1,30 @@
-SRCS = boolean_eval.cpp truth_table.cpp main.cpp
-CXXFLAGS = -Wall -Wextra -Werror 
 CXX = c++
-OBJS = $(SRCS:.cpp=.o)
+CXXFLAGS = -Wall -Wextra -Werror -std=c++17
 NAME = truth_table
+SRCS = boolean_eval.cpp main.cpp truth_table.cpp
+OBJS = $(SRCS:.cpp=.o)
+DEPS = $(OBJS:.o=.d)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $@
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
+
+-include $(DEPS)
+
+test: $(NAME)
+	./$(NAME)
 
 clean:
-	$(RM) $(OBJS)
+	$(RM) $(OBJS) $(DEPS)
 
 fclean: clean
 	$(RM) $(NAME)
 
-re: fclean all
+re: fclean
+	$(MAKE) all
 
-.PHONY: all clean fclean re
+.PHONY: all test clean fclean re

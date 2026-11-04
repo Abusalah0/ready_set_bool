@@ -11,57 +11,48 @@
 /* ************************************************************************** */
 
 #include <iostream>
-#include <cstdlib>
+#include <string>
+#include <cstdint>
 
-int sum(int a, int b)
+uint32_t adder(uint32_t a, uint32_t b)
 {
-    int carry = 0;
-    
     while (b != 0)
     {
-        carry = (a & b) << 1; // all of the carries
-        a ^= b; // addition without carries
+        uint32_t carry = (a & b) << 1;
+        a = a ^ b;
         b = carry;
     }
-    return (a);
+    return a;
 }
 
-using std::cout;
 int main(int argc, char const *argv[])
 {
-    if (argc == 3)// 2 numbers as args
-    {
-        int a = atoi(argv[1]);
-        int b = atoi(argv[2]);
-        cout << "Adding " << a << " + " << b << " = " << sum(a, b) << '\n';
-    }
-    else
-    {
+    try {
+        if (argc == 3) {
+            uint32_t a = static_cast<uint32_t>(std::stoul(argv[1]));
+            std::cout << adder(a, static_cast<uint32_t>(std::stoul(argv[2]))) << '\n';
+            return 0;
+        }
         int failures = 0;
-
-        auto test = [&](int a, int b, int expected) {
-            int r = sum(a, b);
-            if (r == expected)
-                cout << "OK: " << a << " + " << b << " = " << r << '\n';
-            else
-            {
-                cout << "FAIL: " << a << " + " << b << " expected " << expected << " got " << r << '\n';
+        auto test = [&](uint32_t a, uint32_t b, uint32_t expected) {
+            uint32_t result = adder(a, b);
+            if (result == expected)
+                std::cout << "OK: " << a << " = " << result << '\n';
+            else {
+                std::cout << "FAIL: " << a << " expected " << expected << " got " << result << '\n';
                 ++failures;
             }
         };
 
-        test(0, 0, 0);
-        test(1, 2, 3);
-        test(-1, 1, 0);
-        test(100, 200, 300);
-        test(-5, -7, -12);
-        test(2147483646, 1, 2147483647);
-
-        if (failures)
-            cout << failures << " test(s) failed\n";
-
-        if (failures)
-            return (1);
+        test(0u, 0u, 0u);
+        test(1u, 2u, 3u);
+        test(100u, 200u, 300u);
+        test(4294967295u, 0u, 4294967295u);
+        test(4294967295u, 1u, 0u);
+        if (failures) return 1;
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << '\n';
+        return 1;
     }
-    return (0);
+    return 0;
 }

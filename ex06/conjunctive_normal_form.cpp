@@ -58,15 +58,25 @@ std::unique_ptr<Node> transform_cnf(const Node& node)
     throw std::runtime_error("Unexpected CNF operator");
 }
 
-void append_rpn(const Node& node, string& result)
+static void append_clause(const Node& node, string& result)
 {
-    if (node.left)
-        append_rpn(*node.left, result);
-
-    if (node.right)
-        append_rpn(*node.right, result);
-
+    if (node.left) append_clause(*node.left, result);
+    if (node.right) append_clause(*node.right, result);
     result += node.symbol;
+}
+
+static void append_clauses(const Node& node, string& result, size_t& count)
+{
+    if (node.symbol == '&')
+    {
+        append_clauses(*node.left, result, count);
+        append_clauses(*node.right, result, count);
+    }
+    else
+    {
+        append_clause(node, result);
+        ++count;
+    }
 }
 
 string conjunctive_normal_form(const string& formula)
@@ -76,7 +86,9 @@ string conjunctive_normal_form(const string& formula)
     std::unique_ptr<Node> cnf_tree = transform_cnf(*nnf_tree);
     
     string result;
-    append_rpn(*cnf_tree, result);
+    size_t count = 0;
+    append_clauses(*cnf_tree, result, count);
+    result.append(count - 1, '&');
 
     return result;
 }

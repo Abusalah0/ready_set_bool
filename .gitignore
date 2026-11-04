@@ -77,3 +77,14 @@ graycode
 bool_eval
 sat
 conjunctive_normal_form
+reverse_map
+curve
+powerset
+set_eval
+
+# tests
+tests/
+
+
+# extra
+en.subject.pdf

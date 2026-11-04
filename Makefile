@@ -1,0 +1,9 @@
+EXERCISES = ex00 ex01 ex02 ex03 ex04 ex05 ex06 ex07 ex08 ex09 ex10 ex11
+
+all test clean fclean:
+	@set -e; for dir in $(EXERCISES); do $(MAKE) -C $$dir $@; done
+
+re: fclean
+	$(MAKE) all
+
+.PHONY: all test clean fclean re
